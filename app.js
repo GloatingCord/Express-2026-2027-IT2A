@@ -3,6 +3,7 @@ const express = require("express");
 
 // App-Imports
 const { createConnection } = require("./database/database");
+const { lookUpAllUsers } = require("./database/services");
 // Express setup
 const app = express();
 const port = 3000;
@@ -17,6 +18,9 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 
 app.get("/", async (req, res) => {
+	const connection = await createConnection();
+
+	lookUpAllUsers(connection);
 	return res.render("index");
 });
 

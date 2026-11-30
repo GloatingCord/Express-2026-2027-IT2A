@@ -5,7 +5,7 @@ async function createConnection() {
 		host: "localhost",
 		user: "root",
 		password: "DB123",
-		database: "users",
+		database: "userdb",
 	});
 }
 
